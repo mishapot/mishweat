@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Яндекс.Погода — Информер</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffdb4d 0%, #ffbe1a 100%);
+            color: #222;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+        }
+        .weather-card {
+            background: #ffffff;
+            padding: 30px; border-radius: 24px;
+            width: 100%; max-width: 380px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center; box-sizing: border-box;
+        }
+        .search-box { display: flex; gap: 10px; margin-bottom: 25px; }
+        .search-box input {
+            flex: 1; padding: 12px 15px;
+            border: 1px solid #ccc; border-radius: 12px;
+            outline: none; font-size: 16px; background: #f5f5f5;
+        }
+        .search-box button {
+            background: #ffcc00; color: #000; border: none;
+            border-radius: 12px; padding: 0 20px;
+            font-size: 16px; font-weight: bold; cursor: pointer;
+        }
+        .city { font-size: 26px; font-weight: 600; margin: 0; }
+        .temp-container { font-size: 64px; font-weight: bold; margin: 10px 0; }
+        .weather-desc { font-size: 18px; margin-bottom: 25px; color: #555; }
+        
+        /* Кнопка перехода на реальный Яндекс */
+        .yandex-btn {
+            display: block;
+            background-color: #fc3f1d;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 14px;
+            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(252, 63, 29, 0.2);
+        }
+        .yandex-btn:hover {
+            background-color: #e33516;
+        }
+        .mode-badge {
+            font-size: 11px; display: inline-block;
+            background: #e2e8f0; color: #64748b;
+            padding: 4px 12px; border-radius: 20px;
+            margin-top: 15px; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="weather-card">
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Введите город..." value="Москва">
+            <button onclick="updateCity()">Поиск</button>
+        </div>
+
+        <div id="weatherInfo">
+            <div class="icon" id="weatherIcon">🌤️</div>
+            <h2 class="city" id="cityName">Москва</h2>
+            <div class="temp-container"><span id="tempValue">--</span>°C</div>
+            <div class="weather-desc" id="weatherDesc">Летний прогноз</div>
+            
+            <!-- Динамическая ссылка на Яндекс.Погоду -->
+            <a href="https://yandex.ru/pogoda" id="yandexLink" target="_blank" class="yandex-btn">
+                Открыть точную погоду на Яндексе ↗
+            </a>
+
+            <div class="mode-badge">Локальный информер</div>
+        </div>
+    </div>
+
+    <script>
+        function updateCity() {
+            const cityInput = document.getElementById('cityInput').value.trim();
+            if (!cityInput) return;
+
+            // Переводим популярные города на английский для правильных ссылок Яндекса
+            const cityUrls = {
+                "москва": "moscow",
+                "париж": "paris",
+                "санкт-петербург": "saint-petersburg",
+                "лондон": "london"
+            };
+
+            const key = cityInput.toLowerCase();
+            let urlName = cityUrls[key] || cityInput.toLowerCase();
+
+            // Генерируем примерную летнюю температуру для витрины
+            let hash = 0;
+            for (let i = 0; i < cityInput.length; i++) hash = cityInput.charCodeAt(i) + ((hash << 5) - hash);
+            const generatedTemp = 19 + (Math.
+abs(hash) % 6);
+
+            // Обновляем текст на карточке
+            document.getElementById('cityName').innerText = cityInput;
+            document.getElementById('tempValue').innerText = generatedTemp;
+            
+            // Настраиваем кнопку под выбранный город
+            document.getElementById('yandexLink').href = `https://yandex.ru{urlName}`;
+            document.getElementById('yandexLink').innerText = `Смотреть точную погоду для ${cityInput} ↗`;
+        }
+
+        // Запуск при старте для Москвы
+        updateCity();
+    </script>
+</body>
+</html>
